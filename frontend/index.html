@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScenarioLab AI – Generative AI-Powered Real-World Simulation Platform</title>
+  <meta name="description" content="Master real-world high-stakes conversations with AI-powered interactive roleplay simulations and comprehensive performance evaluations.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- App Container -->
+  <div class="app-container">
+    
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+      <div class="nav-brand" id="navHome">
+        <div class="brand-logo">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ScenarioLab <span class="gradient-text">AI</span></span>
+          <span class="brand-badge">College Edition</span>
+        </div>
+      </div>
+      
+      <div class="nav-actions">
+        <!-- API Connection Status Badge -->
+        <div class="status-indicator" id="systemStatusBadge" title="Checking AI Engine...">
+          <span class="status-dot pulse"></span>
+          <span class="status-label" id="statusLabel">Connecting...</span>
+        </div>
+        
+        <button class="nav-btn" id="navHistoryBtn" title="Simulation History">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>History</span>
+          <span class="badge" id="historyCounterBadge">0</span>
+        </button>
+
+        <button class="btn btn-primary btn-sm" id="navNewSimBtn">
+          <i class="fa-solid fa-plus"></i>
+          <span>New Simulation</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views (SPA switcher) -->
+    <main class="main-content">
+
+      <!-- ============================================== -->
+      <!-- VIEW 1: HOME / DASHBOARD                       -->
+      <!-- ============================================== -->
+      <section id="viewDashboard" class="view-section active">
+        <!-- Hero Section -->
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="hero-pill">
+              <i class="fa-solid fa-sparkles"></i>
+              <span>Powered by Google Gemini 2.5 AI</span>
+            </div>
+            <h1 class="hero-title">
+              Real-World Conversations, <br>
+              <span class="gradient-text">Simulated & Evaluated by AI</span>
+            </h1>
+            <p class="hero-subtitle">
+              Practise difficult job interviews, angry customer de-escalations, high-stakes negotiations, leadership dilemmas, and public speaking Q&amp;A with realistic AI characters.
+            </p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary btn-lg" id="heroStartBtn">
+                <i class="fa-solid fa-play"></i>
+                <span>Start New Simulation</span>
+              </button>
+              <button class="btn btn-secondary btn-lg" id="heroHistoryBtn">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>View Performance History</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Quick Stat Counters -->
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-icon purple"><i class="fa-solid fa-gamepad"></i></div>
+              <div class="stat-data">
+                <span class="stat-number" id="statTotalSims">0</span>
+                <span class="stat-label">Simulations Done</span>
+              </div>
+            </div>
+            
+            <div class="stat-box">
+              <div class="stat-icon cyan"><i class="fa-solid fa-award"></i></div>
+              <div class="stat-data">
+                <span class="stat-number" id="statAvgScore">0%</span>
+                <span class="stat-label">Average Score</span>
+              </div>
+            </div>
+
+            <div class="stat-box">
+              <div class="stat-icon blue"><i class="fa-solid fa-bolt"></i></div>
+              <div class="stat-data">
+                <span class="stat-number" id="statTopCategory">-</span>
+                <span class="stat-label">Top Category</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulation Categories Section -->
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Select a Simulation Category</h2>
+            <p class="section-desc">Choose from five core real-world professional scenarios to train your skills.</p>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <!-- Category 1: Job Interview -->
+          <div class="category-card" data-category="Job Interview">
+            <div class="category-icon-wrapper purple">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <div class="category-info">
+              <div class="category-tag">Career</div>
+              <h3 class="category-title">Job Interview</h3>
+              <p class="category-desc">AI acts as a technical recruiter or hiring director questioning your skills, past projects, and pressure handling.</p>
+            </div>
+            <div class="category-footer">
+              <span class="cat-action">Launch Scenario <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <!-- Category 2: Customer Handling -->
+          <div class="category-card" data-category="Customer Handling">
+            <div class="category-icon-wrapper red">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <div class="category-info">
+              <div class="category-tag">Customer Success</div>
+              <h3 class="category-title">Customer Handling</h3>
+              <p class="category-desc">AI acts as a dissatisfied or angry enterprise client dealing with outages, billing errors, or damaged goods.</p>
+            </div>
+            <div class="category-footer">
+              <span class="cat-action">Launch Scenario <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <!-- Category 3: Negotiation -->
+          <div class="category-card" data-category="Negotiation">
+            <div class="category-icon-wrapper cyan">
+              <i class="fa-solid fa-handshake"></i>
+            </div>
+            <div class="category-info">
+              <div class="category-tag">Business & Sales</div>
+              <h3 class="category-title">Negotiation</h3>
+              <p class="category-desc">AI acts as a tough procurement lead pushing for aggressive discounts and difficult contractual terms.</p>
+            </div>
+            <div class="category-footer">
+              <span class="cat-action">Launch Scenario <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <!-- Category 4: Leadership -->
+          <div class="category-card" data-category="Leadership">
+            <div class="category-icon-wrapper green">
+              <i class="fa-solid fa-people-roof"></i>
+            </div>
+            <div class="category-info">
+              <div class="category-tag">Management</div>
+              <h3 class="category-title">Leadership</h3>
+              <p class="category-desc">AI acts as an overwhelmed or resistant team member facing burnout, interpersonal conflict, or sprint slips.</p>
+            </div>
+            <div class="category-footer">
+              <span class="cat-action">Launch Scenario <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <!-- Category 5: Public Speaking -->
+          <div class="category-card" data-category="Public Speaking">
+            <div class="category-icon-wrapper orange">
+              <i class="fa-solid fa-microphone-lines"></i>
+            </div>
+            <div class="category-info">
+              <div class="category-tag">Presentation</div>
+              <h3 class="category-title">Public Speaking</h3>
+              <p class="category-desc">AI acts as a sharp conference attendee or venture capitalist asking difficult Q&amp;A questions after your pitch.</p>
+            </div>
+            <div class="category-footer">
+              <span class="cat-action">Launch Scenario <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Simulations Panel -->
+        <div class="dashboard-recent-section">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">Recent Simulation Runs</h3>
+              <p class="section-desc">Review your latest roleplays and historical Gemini evaluations.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="dashViewAllHistoryBtn">
+              View All History <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </button>
+          </div>
+          <div id="recentSimulationsList" class="recent-sims-container">
+            <!-- Dynamically populated or empty placeholder -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 2: SCENARIO SETUP                         -->
+      <!-- ============================================== -->
+      <section id="viewSetup" class="view-section">
+        <div class="setup-container">
+          <div class="setup-header">
+            <button class="btn-back" id="setupBackBtn">
+              <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+            </button>
+            <h2 class="view-title">Configure Your Simulation</h2>
+            <p class="view-desc">Customize the parameters and let Gemini generate a dynamic real-world scenario.</p>
+          </div>
+
+          <form id="scenarioSetupForm" class="setup-card" onsubmit="return false;">
+            <!-- Category Picker -->
+            <div class="form-group">
+              <label class="form-label"><i class="fa-solid fa-layer-group"></i> Simulation Category</label>
+              <div class="category-selector-chips" id="setupCategoryChips">
+                <button type="button" class="chip active" data-value="Job Interview">
+                  <i class="fa-solid fa-user-tie"></i> Job Interview
+                </button>
+                <button type="button" class="chip" data-value="Customer Handling">
+                  <i class="fa-solid fa-headset"></i> Customer Handling
+                </button>
+                <button type="button" class="chip" data-value="Negotiation">
+                  <i class="fa-solid fa-handshake"></i> Negotiation
+                </button>
+                <button type="button" class="chip" data-value="Leadership">
+                  <i class="fa-solid fa-people-roof"></i> Leadership
+                </button>
+                <button type="button" class="chip" data-value="Public Speaking">
+                  <i class="fa-solid fa-microphone-lines"></i> Public Speaking
+                </button>
+              </div>
+            </div>
+
+            <!-- Two-column grid for Difficulty and Personality -->
+            <div class="form-row">
+              <div class="form-group col-half">
+                <label class="form-label"><i class="fa-solid fa-gauge-high"></i> Difficulty Level</label>
+                <div class="radio-cards" id="setupDifficultyRadios">
+                  <label class="radio-card">
+                    <input type="radio" name="difficulty" value="Beginner">
+                    <div class="radio-content">
+                      <span class="radio-title">Beginner</span>
+                      <span class="radio-sub">Forgiving, patient counterpart</span>
+                    </div>
+                  </label>
+                  <label class="radio-card active">
+                    <input type="radio" name="difficulty" value="Intermediate" checked>
+                    <div class="radio-content">
+                      <span class="radio-title">Intermediate</span>
+                      <span class="radio-sub">Realistic objections &amp; pushback</span>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="difficulty" value="Advanced">
+                    <div class="radio-content">
+                      <span class="radio-title">Advanced</span>
+                      <span class="radio-sub">High stakes, intense friction</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group col-half">
+                <label class="form-label"><i class="fa-solid fa-masks-theater"></i> AI Character Demeanor</label>
+                <div class="radio-cards" id="setupPersonalityRadios">
+                  <label class="radio-card">
+                    <input type="radio" name="personality" value="Friendly">
+                    <div class="radio-content">
+                      <span class="radio-title">Friendly</span>
+                      <span class="radio-sub">Warm, receptive, supportive</span>
+                    </div>
+                  </label>
+                  <label class="radio-card active">
+                    <input type="radio" name="personality" value="Professional" checked>
+                    <div class="radio-content">
+                      <span class="radio-title">Professional</span>
+                      <span class="radio-sub">Polite, balanced, objective</span>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="personality" value="Strict">
+                    <div class="radio-content">
+                      <span class="radio-title">Strict</span>
+                      <span class="radio-sub">Demanding, sticks firmly to rules</span>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="personality" value="Challenging">
+                    <div class="radio-content">
+                      <span class="radio-title">Challenging</span>
+                      <span class="radio-sub">Skeptical, interrupts, tests limits</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional Custom Scenario Input -->
+            <div class="form-group">
+              <label class="form-label" for="customScenarioInput">
+                <i class="fa-solid fa-pen-to-square"></i> Optional Custom Scenario / Context
+                <span class="label-hint">(Optional: Provide your own topic or company context)</span>
+              </label>
+              <textarea 
+                id="customScenarioInput" 
+                class="form-control" 
+                rows="3" 
+                placeholder="e.g. 'I am asking my CEO for a $15,000 budget increase to deploy automated test suites, but she is hesitant about developer adoption.'"
+              ></textarea>
+            </div>
+
+            <!-- Action button -->
+            <div class="setup-actions">
+              <button type="button" class="btn btn-secondary" id="setupCancelBtn">Cancel</button>
+              <button type="button" class="btn btn-primary btn-lg" id="generateScenarioBtn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Generate Simulation Scenario</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 3: SCENARIO BRIEF PREVIEW                 -->
+      <!-- ============================================== -->
+      <section id="viewBrief" class="view-section">
+        <div class="brief-container">
+          <div class="brief-header-bar">
+            <span class="brief-tag"><i class="fa-solid fa-flag-checkered"></i> Scenario Generated</span>
+            <span class="badge" id="briefCategoryBadge">Job Interview</span>
+          </div>
+
+          <div class="brief-card">
+            <h2 class="brief-title" id="briefTitle">Senior Frontend Engineer Technical Interview</h2>
+            
+            <div class="brief-character-banner">
+              <div class="character-avatar">
+                <i class="fa-solid fa-user-astronaut"></i>
+              </div>
+              <div class="character-details">
+                <div class="character-name-row">
+                  <h4 class="char-name" id="briefCharName">Elena Vance</h4>
+                  <span class="char-pill" id="briefCharPersonality">Analytical &amp; Inquisitive</span>
+                </div>
+                <div class="char-role" id="briefCharRole">VP of Engineering at CloudScale Solutions</div>
+              </div>
+            </div>
+
+            <div class="brief-section">
+              <h4 class="brief-section-title"><i class="fa-solid fa-circle-info"></i> The Situation</h4>
+              <p class="brief-text" id="briefSituation">Situation description loading...</p>
+            </div>
+
+            <div class="brief-section objective-highlight">
+              <h4 class="brief-section-title"><i class="fa-solid fa-bullseye"></i> Your Objective</h4>
+              <p class="brief-text" id="briefObjective">Objective loading...</p>
+            </div>
+
+            <div class="brief-actions">
+              <button class="btn btn-secondary" id="briefRegenBtn">
+                <i class="fa-solid fa-arrows-rotate"></i> Regenerate
+              </button>
+              <button class="btn btn-primary btn-lg" id="briefBeginChatBtn">
+                <span>Enter Simulation &amp; Begin</span>
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 4: INTERACTIVE CHAT SIMULATION            -->
+      <!-- ============================================== -->
+      <section id="viewChat" class="view-section">
+        <div class="chat-container">
+          <!-- Chat Top Navigation -->
+          <div class="chat-header">
+            <div class="chat-partner">
+              <div class="chat-partner-avatar">
+                <i class="fa-solid fa-robot"></i>
+                <span class="online-indicator"></span>
+              </div>
+              <div class="chat-partner-info">
+                <div class="chat-partner-name-row">
+                  <span class="partner-name" id="chatHeaderName">Character Name</span>
+                  <span class="badge badge-subtle" id="chatHeaderCategory">Category</span>
+                </div>
+                <span class="partner-role" id="chatHeaderRole">Character Role</span>
+              </div>
+            </div>
+
+            <div class="chat-header-actions">
+              <button class="btn btn-ghost btn-sm" id="chatToggleObjectiveBtn" title="Toggle Objective Panel">
+                <i class="fa-solid fa-bullseye"></i>
+                <span class="hide-mobile">Objective</span>
+              </button>
+
+              <button class="btn btn-danger btn-sm" id="chatEndSimulationBtn">
+                <i class="fa-solid fa-circle-stop"></i>
+                <span>End Simulation &amp; Evaluate</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Objective Drawer -->
+          <div class="chat-objective-drawer" id="chatObjectiveDrawer">
+            <div class="drawer-content">
+              <strong><i class="fa-solid fa-bullseye"></i> Your Objective:</strong>
+              <span id="chatDrawerObjectiveText">Loading objective...</span>
+            </div>
+          </div>
+
+          <!-- Message History Window -->
+          <div class="chat-messages-viewport" id="chatMessagesViewport">
+            <!-- Messages will be appended dynamically -->
+          </div>
+
+          <!-- Typing Indicator -->
+          <div class="typing-indicator" id="typingIndicator">
+            <div class="typing-bubble">
+              <span class="typing-label" id="typingName">AI is responding</span>
+              <span class="dots">
+                <span></span><span></span><span></span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <div class="chat-input-bar">
+            <div class="chat-input-wrapper">
+              <textarea 
+                id="chatInputText" 
+                class="chat-textarea" 
+                placeholder="Type your response here... (Press Enter to send, Shift+Enter for new line)"
+                rows="1"
+              ></textarea>
+              <button class="btn-chat-send" id="chatSendBtn" title="Send message (Enter)">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+            <div class="chat-input-footer">
+              <span class="keyboard-tip"><kbd>Enter</kbd> to send &bull; Stay in character</span>
+              <span id="messageCounter" class="msg-counter">Messages: 0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 5: AI EVALUATION REPORT                   -->
+      <!-- ============================================== -->
+      <section id="viewEvaluation" class="view-section">
+        <div class="eval-container">
+          <!-- Evaluation Banner -->
+          <div class="eval-header">
+            <div>
+              <div class="eval-tag"><i class="fa-solid fa-clipboard-check"></i> Simulation Completed</div>
+              <h2 class="view-title" id="evalScenarioTitle">Scenario Evaluation</h2>
+              <div class="eval-meta">
+                <span class="badge" id="evalCategoryBadge">Category</span>
+                <span class="meta-date" id="evalTimestamp">Just now</span>
+                <span class="meta-mode" id="evalModeBadge">Gemini 2.5 Evaluation</span>
+              </div>
+            </div>
+            <div class="eval-header-buttons">
+              <button class="btn btn-secondary" id="evalTryAgainBtn">
+                <i class="fa-solid fa-rotate-right"></i> Try Again
+              </button>
+              <button class="btn btn-primary" id="evalDashboardBtn">
+                <i class="fa-solid fa-house"></i> Back to Dashboard
+              </button>
+            </div>
+          </div>
+
+          <!-- Scores Overview Row -->
+          <div class="eval-scores-grid">
+            <!-- Overall Score Card -->
+            <div class="score-card overall-card">
+              <div class="score-title">Overall Performance</div>
+              <div class="score-circle-container">
+                <div class="score-number" id="evalOverallScore">88</div>
+                <div class="score-max">/ 100</div>
+              </div>
+              <div class="score-grade" id="evalScoreGrade">Proficient Execution</div>
+            </div>
+
+            <!-- Subscore Breakdown Card -->
+            <div class="score-card breakdown-card">
+              <div class="score-title">Competency Breakdown</div>
+              
+              <!-- Communication -->
+              <div class="metric-row">
+                <div class="metric-info">
+                  <span class="metric-name"><i class="fa-solid fa-comments"></i> Communication</span>
+                  <span class="metric-val" id="evalValComm">85%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill purple" id="evalBarComm" style="width: 85%;"></div>
+                </div>
+              </div>
+
+              <!-- Clarity -->
+              <div class="metric-row">
+                <div class="metric-info">
+                  <span class="metric-name"><i class="fa-solid fa-compass"></i> Clarity &amp; Conciseness</span>
+                  <span class="metric-val" id="evalValClarity">80%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill cyan" id="evalBarClarity" style="width: 80%;"></div>
+                </div>
+              </div>
+
+              <!-- Problem-Solving -->
+              <div class="metric-row">
+                <div class="metric-info">
+                  <span class="metric-name"><i class="fa-solid fa-lightbulb"></i> Problem-Solving</span>
+                  <span class="metric-val" id="evalValPS">90%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill blue" id="evalBarPS" style="width: 90%;"></div>
+                </div>
+              </div>
+
+              <!-- Professionalism -->
+              <div class="metric-row">
+                <div class="metric-info">
+                  <span class="metric-name"><i class="fa-solid fa-shield-halved"></i> Professionalism &amp; Composure</span>
+                  <span class="metric-val" id="evalValProf">92%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill green" id="evalBarProf" style="width: 92%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deep Analysis 3-Column Grid -->
+          <div class="eval-feedback-grid">
+            <!-- Strengths -->
+            <div class="feedback-col strengths-col">
+              <div class="feedback-col-header">
+                <i class="fa-solid fa-circle-check text-green"></i>
+                <h3>Key Strengths</h3>
+              </div>
+              <ul class="feedback-list" id="evalStrengthsList">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+
+            <!-- Areas for Improvement -->
+            <div class="feedback-col weaknesses-col">
+              <div class="feedback-col-header">
+                <i class="fa-solid fa-triangle-exclamation text-amber"></i>
+                <h3>Areas to Improve</h3>
+              </div>
+              <ul class="feedback-list" id="evalWeaknessesList">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+
+            <!-- Actionable Tips -->
+            <div class="feedback-col tips-col">
+              <div class="feedback-col-header">
+                <i class="fa-solid fa-rocket text-cyan"></i>
+                <h3>Practical Next Tips</h3>
+              </div>
+              <ul class="feedback-list" id="evalTipsList">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Final Summary & Next Suggestion -->
+          <div class="eval-bottom-cards">
+            <div class="summary-card">
+              <h4 class="summary-card-title"><i class="fa-solid fa-comment-dots"></i> Evaluator Feedback</h4>
+              <p class="summary-text" id="evalFinalFeedback">Summary loading...</p>
+            </div>
+
+            <div class="next-step-card">
+              <h4 class="summary-card-title"><i class="fa-solid fa-compass"></i> Recommended Next Simulation</h4>
+              <p class="next-step-title" id="evalSuggestedNext">Negotiation – Enterprise Renewal</p>
+              <button class="btn btn-secondary btn-sm" id="evalStartSuggestedBtn">
+                Launch This Category <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Transcript Accordion -->
+          <div class="transcript-section">
+            <details class="transcript-details">
+              <summary class="transcript-summary">
+                <span><i class="fa-solid fa-receipt"></i> View Full Conversation Transcript</span>
+                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+              </summary>
+              <div class="transcript-content" id="evalTranscriptContent">
+                <!-- Populated dynamically -->
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 6: SIMULATION HISTORY MODAL / VIEW        -->
+      <!-- ============================================== -->
+      <section id="viewHistory" class="view-section">
+        <div class="history-container">
+          <div class="history-header">
+            <div>
+              <button class="btn-back" id="historyBackBtn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+              </button>
+              <h2 class="view-title">Simulation History</h2>
+              <p class="view-desc">Review past roleplay simulations, scores, and Gemini evaluations.</p>
+            </div>
+            <div>
+              <button class="btn btn-danger btn-sm" id="clearHistoryBtn">
+                <i class="fa-solid fa-trash-can"></i> Clear History
+              </button>
+            </div>
+          </div>
+
+          <div class="history-content-card">
+            <div id="historyTableContainer" class="history-table-wrapper">
+              <!-- Dynamically populated table or empty state -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Loading Modal -->
+    <div class="modal-overlay" id="loadingModal">
+      <div class="loading-modal-card">
+        <div class="spinner-gemini">
+          <div class="spinner-ring"></div>
+          <i class="fa-solid fa-brain spinner-icon"></i>
+        </div>
+        <h3 class="loading-modal-title" id="loadingTitle">Generating Scenario...</h3>
+        <p class="loading-modal-desc" id="loadingDesc">Consulting Google Gemini AI to construct a high-fidelity real-world simulation.</p>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <p><strong>ScenarioLab AI</strong> &bull; College Capstone Assignment &bull; Built with FastAPI &amp; Google Gemini</p>
+        <p class="footer-links">
+          <span>Storage: Browser localStorage</span> &bull; 
+          <a href="/api/health" target="_blank" class="footer-api-link">API Health Check</a>
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
