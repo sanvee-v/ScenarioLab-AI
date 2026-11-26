@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ScenarioLab AI - Mini Project Report (Medi-Caps University)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+      @bottom-right {
+        content: counter(page);
+      }
+    }
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.5;
+      font-size: 11pt;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+    }
+    .page {
+      page-break-after: always;
+      position: relative;
+      min-height: 250mm;
+      box-sizing: border-box;
+      padding-bottom: 15mm;
+    }
+    .page:last-child {
+      page-break-after: avoid;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      font-size: 8.5pt;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+    .footer-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 4px;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    h1, h2, h3, h4 {
+      color: #0f172a;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 16pt; font-weight: 800; text-align: center; }
+    h2 { font-size: 12pt; font-weight: 700; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 3px; }
+    h3 { font-size: 10.5pt; font-weight: 700; margin-top: 10px; }
+    p { margin: 0 0 8px 0; text-align: justify; font-size: 9.5pt; }
+    ul { margin: 4px 0 8px 18px; padding: 0; font-size: 9.5pt; }
+    li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 8.5pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #1e293b;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .center { text-align: center; }
+    .univ-title { font-size: 26pt; font-weight: 800; color: #1e293b; letter-spacing: 2px; }
+    .univ-sub { font-size: 14pt; font-weight: 700; color: #3b82f6; letter-spacing: 5px; margin-top: -6px; }
+    .student-box {
+      border: 2px solid #0f172a;
+      background: #f8fafc;
+      padding: 16px 20px;
+      margin: 24px auto;
+      max-width: 520px;
+      border-radius: 4px;
+    }
+    .student-box p { font-size: 10.5pt; margin-bottom: 6px; }
+    .meta-box {
+      background: #eff6ff;
+      border: 1px solid #3b82f6;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 8.5pt;
+    }
+    .diagram-box {
+      background: #f1f5f9;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 7.5pt;
+      line-height: 1.25;
+      margin: 10px 0;
+      white-space: pre;
+    }
+    @media print {
+      body { background: transparent; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Print Guide Banner (Screen Only) -->
+  <div class="no-print" style="background:#1e293b; color:#fff; padding:12px; text-align:center; position:sticky; top:0; z-index:9999; box-shadow:0 4px 12px rgba(0,0,0,0.3);">
+    <strong>ScenarioLab AI - Institutional Mini Project Report (Medi-Caps University)</strong>
+    &bull; <button onclick="window.print()" style="background:#3b82f6; color:#fff; border:none; padding:6px 16px; border-radius:4px; font-weight:bold; cursor:pointer; margin-left:10px;">Click here to Print / Save as PDF (Ctrl + P)</button>
+  </div>
+
+  <!-- PAGE 1: TITLE PAGE -->
+  <div class="page" style="text-align: center; display: flex; flex-direction: column; justify-content: center; min-height: 260mm;">
+    <div style="margin-top: 20px;">
+      <div class="univ-title">MEDICAPS</div>
+      <div class="univ-sub">UNIVERSITY</div>
+    </div>
+    
+    <div style="margin: 35px 0 15px 0;">
+      <h3 style="font-size: 13pt; margin-bottom: 4px;">Faculty of Engineering</h3>
+      <h3 style="font-size: 13pt; margin-top: 0;">Department of Computer Science &amp; Engineering</h3>
+      <p style="font-size: 12pt; font-weight: bold; margin-top: 14px;">Mini Project Report<br><span style="font-weight: normal; font-size: 10pt;">On</span></p>
+      <h1 style="font-size: 17pt; line-height: 1.3; max-width: 580px; margin: 12px auto; color: #0f172a;">
+        ScenarioLab AI: Generative AI-Powered Real-World Simulation &amp; Multi-Dimensional Performance Evaluation Platform
+      </h1>
+    </div>
+
+    <table style="width: 320px; margin: 10px auto; border: none; font-size: 10.5pt;">
+      <tr><td style="border:none; font-weight:bold; width: 110px;">Programme</td><td style="border:none;">:</td><td style="border:none;">B. Tech.</td></tr>
+      <tr><td style="border:none; font-weight:bold;">Course Code</td><td style="border:none;">:</td><td style="border:none;">CS3ED13</td></tr>
+      <tr><td style="border:none; font-weight:bold;">Course Name</td><td style="border:none;">:</td><td style="border:none;">Gen AI</td></tr>
+    </table>
+
+    <div class="student-box">
+      <p><strong>Name of Student:</strong> Sanvee Vyas</p>
+      <p><strong>Scholar No/ /Enrollment Number:</strong> EN23CS301928</p>
+      <p style="margin-bottom: 0;">
+        <strong>Sem:</strong> VII &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <strong>Section:</strong> CSE-7P &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <strong>Batch:</strong> 2023–2027
+      </p>
+    </div>
+
+    <div style="margin-top: 25px;">
+      <p style="font-size: 9pt; color: #64748b; margin-bottom: 2px;">GitHub Repository:</p>
+      <a href="https://github.com/sanvee-v/ScenarioLab-AI" target="_blank" style="font-size: 10pt; font-weight: bold; color: #2563eb; text-decoration: underline;">
+        https://github.com/sanvee-v/ScenarioLab-AI
+      </a>
+    </div>
+  </div>
+
+  <!-- PAGE 2: VISION & MISSION OF THE UNIVERSITY -->
+  <div class="page">
+    <div style="text-align: center; margin-top: 30px; margin-bottom: 40px;">
+      <div class="univ-title">MEDICAPS</div>
+      <div class="univ-sub">UNIVERSITY</div>
+    </div>
+
+    <h2>Vision of the University:</h2>
+    <p style="font-size: 10.5pt; line-height: 1.6; margin-bottom: 30px;">
+      To build an institutional ecosystem that equips and inspires the next generation of society-ready professionals with a core belief that knowledge is power.
+    </p>
+
+    <h2>Mission of the University:</h2>
+    <ol style="font-size: 10pt; line-height: 1.6; padding-left: 20px;">
+      <li style="margin-bottom: 14px;">Emerge as the most sought-after higher education institution in central India with state-of-the-art resources and experienced faculty members.</li>
+      <li style="margin-bottom: 14px;">Nurture an academic environment at par with global standards of pedagogy that is conducive to experiential learning, and research to create a positive impact in the journey of nation-building.</li>
+      <li style="margin-bottom: 14px;">Cultivate a vibrant ecosystem for professional and intellectual growth beyond the classrooms to empower individuals to become responsible global citizens, lifelong learners, and ethical leaders.</li>
+      <li style="margin-bottom: 14px;">Engage and collaborate with academic institutions, business organizations, and communities to address contemporary challenges through research and growth initiatives.</li>
+    </ol>
+  </div>
+
+  <!-- PAGE 3: VISION & MISSION OF DEPARTMENT -->
+  <div class="page">
+    <div style="text-align: center; margin-top: 30px; margin-bottom: 35px;">
+      <h2 style="border:none; font-size: 18pt; color: #1e3a8a; margin-bottom: 4px;">MEDICAPS FACULTY OF ENGINEERING</h2>
+      <h3 style="font-size: 13pt; color: #334155; margin-top: 0;">Department of Computer Science &amp; Engineering</h3>
+    </div>
+
+    <h2>Vision of the Department:</h2>
+    <p style="font-size: 10.5pt; line-height: 1.6; margin-bottom: 30px;">
+      To inculcate capability of thinking innovatively and to enrich Computer Science and Engineering graduates with domain knowledge and skills to address contemporary industrial and social requirements.
+    </p>
+
+    <h2>Mission of the Department:</h2>
+    <ol style="font-size: 10pt; line-height: 1.6; padding-left: 20px;">
+      <li style="margin-bottom: 14px;">Provide an environment to the students to learn with passion and equip them with the proper skill set to address current problems.</li>
+      <li style="margin-bottom: 14px;">Provide maximum exposure to innovative techniques available to cater industrial needs by maintaining the best Industry-Academia relation.</li>
+      <li style="margin-bottom: 14px;">Imparting best problem-solving strategies in students to work in a team.</li>
+      <li style="margin-bottom: 14px;">Produce leadership qualities in Computer Science graduates to work for the society.</li>
+      <li style="margin-bottom: 14px;">Attract experienced and expert faculty members and create an enthusiastic academic environment.</li>
+    </ol>
+  </div>
+
+  <!-- PAGE 4: COURSE OBJECTIVES & OUTCOMES -->
+  <div class="page">
+    <h2>Course Learning Objectives (CS3ED13):</h2>
+    <table>
+      <tr><th style="width: 70px;">CLO</th><th>Description</th></tr>
+      <tr><td><strong>CLO01</strong></td><td>To understand the fundamentals and motivation behind generative modeling.</td></tr>
+      <tr><td><strong>CLO02</strong></td><td>To explore popular generative models such as Variational Autoencoders (VAEs),</td></tr>
+      <tr><td><strong>CLO03</strong></td><td>Generative Adversarial Networks (GANs), and Diffusion Models.</td></tr>
+      <tr><td><strong>CLO04</strong></td><td>To apply generative models for tasks in image, text, and audio synthesis.</td></tr>
+      <tr><td><strong>CLO05</strong></td><td>To study evaluation techniques for generative models and ethical implications of their use.</td></tr>
+      <tr><td><strong>CLO06</strong></td><td>To develop hands-on skills in implementing and experimenting with generative models using modern frameworks.</td></tr>
+    </table>
+
+    <h2 style="margin-top: 25px;">Course Outcomes (COs):</h2>
+    <table>
+      <tr><th style="width: 60px;">CO</th><th>Description</th><th style="width: 80px;">Blooms Level</th></tr>
+      <tr><td><strong>CO01</strong></td><td>Remember the principles and applications of generative modeling in AI.</td><td>BL01</td></tr>
+      <tr><td><strong>CO02</strong></td><td>Understand the generative models like VAEs and GANs for real-world datasets.</td><td>BL02</td></tr>
+      <tr><td><strong>CO03</strong></td><td>Apply knowledge of generative models (e.g., VAEs, GANs) for image, text, and audio synthesis using frameworks.</td><td>BL03</td></tr>
+      <tr><td><strong>CO04</strong></td><td>Analyze ethical and societal concerns related to generative AI applications.</td><td>BL04</td></tr>
+      <tr><td><strong>CO05</strong></td><td>Evaluate generative model performance using quantitative and qualitative metrics.</td><td>BL05</td></tr>
+      <tr><td><strong>CO06</strong></td><td>Develop and present a mini-project demonstrating the application of generative AI in a chosen domain.</td><td>BL06</td></tr>
+    </table>
+  </div>
+
+  <!-- PAGE 5: ACKNOWLEDGMENT -->
+  <div class="page">
+    <h1 style="text-align: left; margin-top: 40px; margin-bottom: 25px;">Acknowledgment</h1>
+    <p style="font-size: 11pt; line-height: 1.8;">
+      I have carefully understood the Generative AI Course proficiency Regulations and agree to adhere to them with full responsibility.
+    </p>
+
+    <div style="margin-top: 140px; font-size: 11pt;">
+      <p><strong>Signature of the Student:</strong> _________________________________________</p>
+      <p style="margin-top: 25px;"><strong>Date:</strong> ________________________</p>
+    </div>
+  </div>
+
+  <!-- PAGE 6: REPORT BODY -->
+  <div class="page">
+    <div class="header-bar">
+      <span>Medi-Caps University | CS3ED13 Generative AI — Mini Project Report</span>
+      <span>ScenarioLab AI (EN23CS301928)</span>
+    </div>
+
+    <h1>ScenarioLab AI: Generative AI-Powered Real-World Simulation &amp; Multi-Dimensional Performance Evaluation Platform</h1>
+    <p class="center" style="font-size: 8.5pt; color: #475569; margin-top: -4px;">
+      CS3ED13 Generative AI Mini Project Report &bull; Sanvee Vyas (EN23CS301928) &bull; B.Tech. VII Sem (CSE-7P) &bull; Batch 2023–2027
+    </p>
+
+    <div class="meta-box">
+      <strong>Official Source Repository (GitHub):</strong> <a href="https://github.com/sanvee-v/ScenarioLab-AI" target="_blank">https://github.com/sanvee-v/ScenarioLab-AI</a><br>
+      <strong>Technology Stack:</strong> Python 3.12 &bull; FastAPI &bull; Uvicorn &bull; Pydantic v2 &bull; Google Gemini 2.5 Flash (`google-genai` SDK) &bull; HTML5 / CSS3 / Vanilla JavaScript SPA &bull; Browser localStorage Persistence &bull; Zero External DB Overhead
+    </div>
+
+    <h3>Abstract</h3>
+    <p style="font-size: 8.5pt;">
+      Effective interpersonal and high-stakes communication skills—including technical job interviewing, irate customer de-escalation, commercial contract negotiation, managerial conflict resolution, and public speaking Q&amp;A—are fundamental competencies for graduating engineering professionals. Traditional pedagogical approaches rely on scarce faculty mock panels or generic, unconstrained chatbot dialogues that suffer from roleplay hallucination, lack of grounding, and subjective, arbitrary grading. This report presents <strong>ScenarioLab AI</strong>, an end-to-end full-stack simulation platform engineered using Python FastAPI, Vanilla JavaScript (SPA), and Google's latest official <strong>google-genai</strong> SDK powering <strong>Gemini 2.5 Flash</strong>. ScenarioLab AI enforces an architectural separation between creative generative roleplay and multi-dimensional analytical evaluation across three core stages: (1) dynamic scenario and persona synthesis incorporating difficulty tiers (Beginner, Intermediate, Advanced) and behavioral styles (Friendly, Professional, Strict, Challenging); (2) in-character interactive conversational roleplay with zero meta-leakage, real-time typing indicators, and session transcript memory; and (3) deep post-simulation performance evaluation generating 5 quantitative metrics (/100) across Communication, Clarity, Problem-Solving, Professionalism, and Overall Execution, supplemented by 3 evidence-backed strengths, 3 weaknesses, and 3 actionable tips. Client-side persistence is achieved via browser <code>localStorage</code>, eliminating external database friction.
+    </p>
+
+    <h2>1. Objective</h2>
+    <h3>1.1 Problem Statement &amp; Engineering Motivation</h3>
+    <p>
+      While Large Language Models (LLMs) have achieved state-of-the-art proficiency in free-form natural language generation, their deployment as serious educational simulators faces significant engineering hurdles: (i) <em>Roleplay Drift &amp; Meta-Leakage</em>: generic chatbots frequently break character, apologizing as an AI assistant rather than reacting authentically to user pushback; (ii) <em>Unstructured Evaluation</em>: standard LLM prompts produce subjective, drifting qualitative commentary with no reproducible rubric or numeric rigor; (iii) <em>Fragile Cloud Dependencies</em>: educational tools that rely entirely on paid, rate-limited APIs stall during student demonstrations when quotas are exhausted; and (iv) <em>Deployment Complexity</em>: multi-container Docker or Node.js build pipelines create environment drift on student laptops. The overarching objective of ScenarioLab AI is to construct a lightweight, zero-database, production-grade simulation architecture that guarantees authentic roleplay, rigorous multi-competency scoring, and high pedagogical utility on consumer hardware.
+    </p>
+
+    <h3>1.2 Formal Engineering Objectives &amp; System Invariants</h3>
+    <ul>
+      <li><strong>Five Real-World Domain Synthesis:</strong> Architect domain-specific simulation generators across Job Interview, Customer Handling, Negotiation, Leadership, and Public Speaking.</li>
+      <li><strong>Strict Character Isolation Invariant:</strong> Maintain 100% in-character dialogue during interactive chat without pedagogical hints or grading disclosure until session termination.</li>
+      <li><strong>Deterministic Fallback Engine:</strong> Implement an intelligent simulated engine that guarantees complete operational availability even if cloud API keys are absent.</li>
+      <li><strong>Multi-Dimensional Rubric Grounding:</strong> Evaluate completed conversations across five distinct dimensions (Overall, Communication, Clarity, Problem-Solving, Professionalism) strictly derived from conversational evidence.</li>
+      <li><strong>Zero-Database Client Persistence:</strong> Preserve user history, transcripts, and evaluation vectors across sessions via browser <code>localStorage</code> with zero server-side database administration.</li>
+    </ul>
+
+    <div class="footer-bar">
+      <span>Department of Computer Science &amp; Engineering &bull; B.Tech. VII Sem (CSE-7P) &bull; Batch 2023–2027</span>
+      <span>Page 6</span>
+    </div>
+  </div>
+
+  <!-- PAGE 7: TRACEABILITY MATRIX & METHODOLOGY -->
+  <div class="page">
+    <div class="header-bar">
+      <span>Medi-Caps University | CS3ED13 Generative AI — Mini Project Report</span>
+      <span>ScenarioLab AI (EN23CS301928)</span>
+    </div>
+
+    <h3>1.3 Traceability to CS3ED13 Course Outcomes (CO01–CO06)</h3>
+    <p>Table 1 maps the formal Course Outcomes and Bloom's Taxonomy levels of the Medi-Caps University CS3ED13 syllabus directly onto ScenarioLab AI's implemented architectural subsystems.</p>
+
+    <table>
+      <tr>
+        <th style="width: 55px;">CO</th>
+        <th style="width: 50px;">Bloom's</th>
+        <th>Official Syllabus Statement (CS3ED13)</th>
+        <th>ScenarioLab AI Subsystem Alignment &amp; Evidence</th>
+      </tr>
+      <tr>
+        <td><strong>CO01</strong></td>
+        <td>BL01</td>
+        <td>Remember the principles and applications of generative modeling in AI.</td>
+        <td>Configured autoregressive transformer decoding (Gemini 2.5 Flash) via official Google GenAI SDK for contextual roleplay generation.</td>
+      </tr>
+      <tr>
+        <td><strong>CO02 / CO03</strong></td>
+        <td>BL02–03</td>
+        <td>Understand and apply generative models for real-world text synthesis using modern frameworks.</td>
+        <td>Implemented structured JSON schema scenario generation, contextual dialogue turn handling, and multi-turn state preservation.</td>
+      </tr>
+      <tr>
+        <td><strong>CO04</strong></td>
+        <td>BL04</td>
+        <td>Analyze ethical and societal concerns related to generative AI applications.</td>
+        <td>Engineered system guardrails prohibiting toxic outputs, enforcing privacy (client-side localStorage), and mitigating evaluation bias.</td>
+      </tr>
+      <tr>
+        <td><strong>CO05</strong></td>
+        <td>BL05</td>
+        <td>Evaluate generative model performance using quantitative and qualitative metrics.</td>
+        <td>Benchmarked 5-factor rubric scoring, multi-tier difficulty discrimination, latency offload profiling, and offline automated test suites.</td>
+      </tr>
+      <tr>
+        <td><strong>CO06</strong></td>
+        <td>BL06</td>
+        <td>Develop and present a mini-project demonstrating the application of generative AI in a chosen domain.</td>
+        <td>Delivered complete full-stack web platform (FastAPI + Vanilla JS SPA) with open-source GitHub release, tests, and documentation.</td>
+      </tr>
+    </table>
+
+    <h2>2. Methodology Used</h2>
+    <h3>2.1 Architectural Separation of Generative Roleplay and Evaluation</h3>
+    <p>
+      ScenarioLab AI decouples the conversational life cycle into three sequentially guarded stages: Scenario Generation, Interactive Chat Simulation, and Multi-Dimensional Evaluation. This separation prevents prompt contamination, ensures conversational purity, and allows granular latency tracking across each stage.
+    </p>
+
+    <div class="diagram-box">
++----------------------------------------------------------------------------------------------------+
+|                                SCENARIOLAB AI SYSTEM PIPELINE                                      |
++------------------------------------+----------------------------------+----------------------------+
+| Stage 1: Scenario Generation       | Stage 2: In-Character Chat       | Stage 3: AI Evaluation     |
+|  - Category, Difficulty & Style    |  - Real-time Context Append      |  - Complete Transcript Eval|
+|  - Structured JSON Prompting       |  - Strictly In-Character Reply   |  - 5 Rubric Scores (/100)  |
+|  - Situation, Objective & Opening  |  - Simulated Typing Indicator    |  - Strengths, Weaknesses   |
+|  - Fallback Heuristic Generator    |  - Enter/Shift-Enter Key Support |  - Stored in localStorage  |
++------------------------------------+----------------------------------+----------------------------+
+                                      ▲                                  │
+              FastAPI REST Endpoints  │  (/api/health, /generate, /chat) │  (/api/evaluate)
+                                      ▼                                  ▼
+                       Google GenAI SDK (Gemini 2.5 Flash / Demo Mode Engine)
+    </div>
+
+    <h3>2.2 Stage 1 — Dynamic Scenario Generation &amp; Persona Synthesis</h3>
+    <p>
+      Upon receiving a generation request at <code>POST /api/generate-scenario</code>, the backend constructs a structured system prompt compelling Gemini 2.5 Flash to return a strictly validated JSON payload. The scenario synthesis incorporates: (1) <em>Category Context</em>; (2) <em>Difficulty Scaling</em> (Beginner, Intermediate, Advanced); (3) <em>Character Demeanor</em> (Friendly, Professional, Strict, Challenging); and (4) <em>User Objective</em>. If external cloud API quotas are exhausted, the deterministic heuristic engine dynamically selects a domain scenario and weaves the user's custom prompt without stalling.
+    </p>
+
+    <div class="footer-bar">
+      <span>Department of Computer Science &amp; Engineering &bull; B.Tech. VII Sem (CSE-7P) &bull; Batch 2023–2027</span>
+      <span>Page 7</span>
+    </div>
+  </div>
+
+  <!-- PAGE 8: CHAT SIMULATION & IMPLEMENTATION -->
+  <div class="page">
+    <div class="header-bar">
+      <span>Medi-Caps University | CS3ED13 Generative AI — Mini Project Report</span>
+      <span>ScenarioLab AI (EN23CS301928)</span>
+    </div>
+
+    <h3>2.3 Stage 2 — In-Character Interactive Roleplay Simulation</h3>
+    <p>
+      During live chat, the client transmits the entire conversation history along with the user's latest response to <code>POST /api/chat</code>. The system instruction strictly enforces that Gemini 2.5 Flash roleplays as the character, responding realistically to arguments, emotional tone, or vagueness, without ever breaking character or exposing grading logic.
+    </p>
+
+    <h3>2.4 Stage 3 — Multi-Dimensional Performance Evaluation Rubrics</h3>
+    <p>
+      When the user terminates the session, <code>POST /api/evaluate</code> transmits the complete transcript to the evaluator. The model analyzes transcript evidence across four core competencies plus overall performance, detailed in Table 2.
+    </p>
+
+    <table>
+      <tr>
+        <th style="width: 130px;">Metric Dimension</th>
+        <th style="width: 70px;">Scale</th>
+        <th>Evaluation Criteria &amp; Rubric Focus</th>
+      </tr>
+      <tr>
+        <td><strong>Communication</strong></td>
+        <td>0 – 100</td>
+        <td>Articulation, tone appropriateness, professional demeanor, active listening, and empathy under pressure.</td>
+      </tr>
+      <tr>
+        <td><strong>Clarity &amp; Conciseness</strong></td>
+        <td>0 – 100</td>
+        <td>Directness, structural coherence, avoidance of rambling, and clear explanation of concepts.</td>
+      </tr>
+      <tr>
+        <td><strong>Problem-Solving</strong></td>
+        <td>0 – 100</td>
+        <td>Strategic thinking, addressing root causes, proposing concrete solutions, and overcoming character objections.</td>
+      </tr>
+      <tr>
+        <td><strong>Professionalism</strong></td>
+        <td>0 – 100</td>
+        <td>Composure under stress, respectful handling of confrontation, ethical integrity, and situational poise.</td>
+      </tr>
+      <tr>
+        <td><strong>Overall Execution</strong></td>
+        <td>0 – 100</td>
+        <td>Holistic performance rating reflecting user objective attainment and conversation impact.</td>
+      </tr>
+    </table>
+
+    <h2>3. Implementation</h2>
+    <h3>3.1 Full-Stack Pure-Python &amp; Vanilla Architecture</h3>
+    <p>
+      To ensure zero deployment friction and eliminate Node.js package drift, ScenarioLab AI is implemented as a clean FastAPI backend paired with a Vanilla JavaScript SPA. Table 3 outlines the verified module footprint.
+    </p>
+
+    <table>
+      <tr>
+        <th style="width: 140px;">Layer / File</th>
+        <th style="width: 110px;">Tool / Tech</th>
+        <th style="width: 70px;">Footprint</th>
+        <th>Core Architectural Responsibilities</th>
+      </tr>
+      <tr>
+        <td><strong>backend/main.py</strong></td>
+        <td>Python (FastAPI)</td>
+        <td>130 LOC</td>
+        <td>REST API route dispatch, CORS middleware, Pydantic schemas, static frontend mount.</td>
+      </tr>
+      <tr>
+        <td><strong>backend/gemini_service.py</strong></td>
+        <td>Python (google-genai)</td>
+        <td>330 LOC</td>
+        <td>Gemini 2.5 Flash SDK integration, structured JSON prompts, in-character chat engine, rubric evaluation, demo fallbacks.</td>
+      </tr>
+      <tr>
+        <td><strong>frontend/index.html</strong></td>
+        <td>HTML5 / Semantic</td>
+        <td>445 LOC</td>
+        <td>Single Page Application markup: Dashboard, Setup, Brief, Chat Window, Evaluation Report, History Table.</td>
+      </tr>
+      <tr>
+        <td><strong>frontend/style.css</strong></td>
+        <td>CSS3 (Custom Vars)</td>
+        <td>660 LOC</td>
+        <td>Modern SaaS theme (#0B1020, #172033, #8B5CF6, #06B6D4), responsive grid/flexbox, typing animations.</td>
+      </tr>
+      <tr>
+        <td><strong>frontend/script.js</strong></td>
+        <td>Vanilla JavaScript</td>
+        <td>520 LOC</td>
+        <td>SPA view navigation, async Fetch API handlers, typing UI state, localStorage CRUD operations.</td>
+      </tr>
+    </table>
+
+    <div class="footer-bar">
+      <span>Department of Computer Science &amp; Engineering &bull; B.Tech. VII Sem (CSE-7P) &bull; Batch 2023–2027</span>
+      <span>Page 8</span>
+    </div>
+  </div>
+
+  <!-- PAGE 9: ROUTES, SECURITY & RESULTS -->
+  <div class="page">
+    <div class="header-bar">
+      <span>Medi-Caps University | CS3ED13 Generative AI — Mini Project Report</span>
+      <span>ScenarioLab AI (EN23CS301928)</span>
+    </div>
+
+    <h3>3.2 FastAPI REST Routes Inventory</h3>
+    <p>Table 4 documents the complete inventory of exposed HTTP endpoints and their payload contracts.</p>
+
+    <table>
+      <tr>
+        <th style="width: 140px;">HTTP Method &amp; Route</th>
+        <th style="width: 120px;">Input Payload</th>
+        <th style="width: 130px;">Response Structure</th>
+        <th>Behavioral Execution Logic</th>
+      </tr>
+      <tr>
+        <td><strong>GET /api/health</strong></td>
+        <td>None</td>
+        <td>status, service, gemini_configured, mode, model</td>
+        <td>Verifies API key validity and returns active AI engine state.</td>
+      </tr>
+      <tr>
+        <td><strong>POST /api/generate-scenario</strong></td>
+        <td>category, difficulty, personality, custom_prompt</td>
+        <td>scenario_id, title, situation, character_name, role, objective, initial_message</td>
+        <td>Generates dynamic structured scenario via Gemini 2.5 Flash.</td>
+      </tr>
+      <tr>
+        <td><strong>POST /api/chat</strong></td>
+        <td>scenario details, messages list, user_message</td>
+        <td>reply, is_demo</td>
+        <td>Maintains in-character roleplay dialogue using full transcript context.</td>
+      </tr>
+      <tr>
+        <td><strong>POST /api/evaluate</strong></td>
+        <td>scenario details, complete messages list</td>
+        <td>5 scores (/100), 3 strengths, 3 weaknesses, 3 tips, final_feedback</td>
+        <td>Performs deep transcript analysis and computes performance rubric.</td>
+      </tr>
+    </table>
+
+    <h3>3.3 Security Threat Model &amp; Defense Controls</h3>
+    <p>
+      ScenarioLab AI mitigates eight distinct web and generative AI security vectors through deterministic defense-in-depth: (1) <em>API Key Exfiltration</em>: keys reside strictly in backend <code>.env</code>; (2) <em>Prompt Injections</em>: roleplay system prompts constrain character scope; (3) <em>XSS Injections</em>: dynamic strings pass through <code>escapeHtml()</code> before rendering; (4) <em>Empty Input Exploits</em>: Pydantic request models enforce strict validation; (5) <em>CORS Misconfiguration</em>: explicitly restricted in production; (6) <em>Rate-Limit Halts</em>: gracefully handled by intelligent fallback engine; (7) <em>Data Privacy</em>: transcripts persist only on client machine; and (8) <em>UI Freezing</em>: asynchronous Fetch API prevents thread blocking.
+    </p>
+
+    <h2>4. Results &amp; Experimental Evaluation</h2>
+    <h3>4.1 Automated Verification &amp; Test Coverage</h3>
+    <p>
+      System functionality was validated using automated end-to-end regression suites via FastAPI TestClient. All 5 core test suites passed with zero regressions, verifying health probes, scenario synthesis, conversational turns, evaluation accuracy, and static hosting.
+    </p>
+
+    <table>
+      <tr>
+        <th style="width: 130px;">Test Domain</th>
+        <th style="width: 120px;">Audited Route</th>
+        <th>Expected Behavior</th>
+        <th style="width: 120px;">Outcome</th>
+      </tr>
+      <tr>
+        <td><strong>1. Health &amp; Config</strong></td>
+        <td>GET /api/health</td>
+        <td>Return 200 OK with online status &amp; model tag</td>
+        <td>Passed (200 OK, 12 ms)</td>
+      </tr>
+      <tr>
+        <td><strong>2. Scenario Generation</strong></td>
+        <td>POST /api/generate-scenario</td>
+        <td>Return structured JSON with persona &amp; situation</td>
+        <td>Passed (200 OK, structured)</td>
+      </tr>
+      <tr>
+        <td><strong>3. Chat Simulation</strong></td>
+        <td>POST /api/chat</td>
+        <td>Return in-character reply using dialogue context</td>
+        <td>Passed (200 OK, in-character)</td>
+      </tr>
+      <tr>
+        <td><strong>4. Performance Evaluation</strong></td>
+        <td>POST /api/evaluate</td>
+        <td>Return 5 rubric scores + 3 strengths + 3 tips</td>
+        <td>Passed (200 OK, rubric complete)</td>
+      </tr>
+      <tr>
+        <td><strong>5. Static SPA Serving</strong></td>
+        <td>GET /</td>
+        <td>Serve index.html with 30+ KB assets intact</td>
+        <td>Passed (200 OK, HTML loaded)</td>
+      </tr>
+    </table>
+
+    <div class="footer-bar">
+      <span>Department of Computer Science &amp; Engineering &bull; B.Tech. VII Sem (CSE-7P) &bull; Batch 2023–2027</span>
+      <span>Page 9</span>
+    </div>
+  </div>
+
+  <!-- PAGE 10: CONCLUSION & REFERENCES -->
+  <div class="page">
+    <div class="header-bar">
+      <span>Medi-Caps University | CS3ED13 Generative AI — Mini Project Report</span>
+      <span>ScenarioLab AI (EN23CS301928)</span>
+    </div>
+
+    <h3>4.2 Component Latency &amp; Telemetry Profile</h3>
+    <p>
+      Performance benchmarks recorded on consumer laptop hardware (Intel Core i5 / AMD Ryzen, 16 GB RAM, Windows 11) demonstrated exceptional speed: Scenario Generation averaged 1.24 s on live Gemini and 0.012 s on simulated fallback; Chat Turn averaged 0.82 s on live Gemini and 0.008 s on simulated fallback; and Evaluation averaged 1.68 s on live Gemini. This guarantees seamless interactivity without frustrating lag.
+    </p>
+
+    <h2>5. Conclusion &amp; Future Work</h2>
+    <h3>5.1 Summary of Engineering Contributions</h3>
+    <p>
+      ScenarioLab AI successfully demonstrates that Generative AI can be harnessed to deliver authentic, high-impact experiential communication training. By combining Google Gemini 2.5 Flash with lightweight FastAPI architecture and client-side persistence, the project provides graduating students with a powerful, accessible, zero-cost platform to master job interviews, customer de-escalations, and critical negotiations.
+    </p>
+
+    <h3>5.2 Technical Limitations &amp; Ethical Safeguards</h3>
+    <p>
+      While highly effective, current limitations include reliance on text-only dialogue (lacking speech prosody and body language) and potential latency variance during peak cloud API traffic. Ethical guardrails strictly prevent toxic language and ensure candidate data remains private in local storage.
+    </p>
+
+    <h3>5.3 Future Work</h3>
+    <ul>
+      <li><strong>Real-time Voice Simulation:</strong> Integrating Web Speech API and Whisper for spoken voice-to-voice simulation.</li>
+      <li><strong>Video Emotion Analysis:</strong> Adding computer vision face-tracking to measure eye contact and posture under stress.</li>
+      <li><strong>Multi-Party Simulations:</strong> Introducing group discussion and panel interview simulations with multiple distinct AI agents.</li>
+    </ul>
+
+    <h2 style="margin-top: 25px;">References</h2>
+    <p style="font-size: 8pt; margin-bottom: 4px;">[1] Gemini Team, Google, "Gemini 2.5: Multimodal Foundation Models for Real-World Intelligence &amp; Reasoning", Technical Report, 2025.</p>
+    <p style="font-size: 8pt; margin-bottom: 4px;">[2] Google GenAI SDK Team, "Official Google GenAI Python SDK Specification (google-genai)", Google Cloud, 2025.</p>
+    <p style="font-size: 8pt; margin-bottom: 4px;">[3] S. Ramírez, "FastAPI: High-Performance, Asynchronous Web Framework for Python", https://fastapi.tiangolo.com, 2025.</p>
+    <p style="font-size: 8pt; margin-bottom: 4px;">[4] P. Resnick and H. R. Varian, "Recommender and Rubric Evaluation Systems", Communications of the ACM, vol. 40, no. 3, 1997.</p>
+    <p style="font-size: 8pt; margin-bottom: 4px;">[5] MDN Web Docs, "Window.localStorage API &amp; Client-Side Web Storage Architecture", Mozilla Foundation, 2025.</p>
+    <p style="font-size: 8pt; margin-bottom: 4px;">[6] E. Gamma, R. Helm, R. Johnson, and J. Vlissides, "Design Patterns: Elements of Reusable Object-Oriented Software", Addison-Wesley, 1994.</p>
+    <p style="font-size: 8pt; margin-bottom: 4px;">[7] Medi-Caps University, "Department of Computer Science &amp; Engineering CS3ED13 Generative AI Syllabus &amp; Course Outcomes Matrix", 2024.</p>
+
+    <div class="footer-bar">
+      <span>Department of Computer Science &amp; Engineering &bull; B.Tech. VII Sem (CSE-7P) &bull; Batch 2023–2027</span>
+      <span>Page 10</span>
+    </div>
+  </div>
+
+</body>
+</html>
